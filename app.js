@@ -288,7 +288,7 @@ function start() {
   // ---- 日本地図：アメダスの地点をならべて、日本の形をつくる ----
   const K = 33, spot = s => s.lat < 29.9 ? [(s.lon - 122.8) * .88 * 21 + 14, (29.2 - s.lat) * 23 + 16] : [(s.lon - 128.4) * .8 * K + 14, (45.7 - s.lat) * K + 8];
   $('land').innerHTML = Object.values(places).flat().map(([, lat, lon]) => { const [x, y] = spot({ lat, lon }); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${lat < 29.9 ? 3 : 5}"/>`; }).join('');
-  let front, timer, few, way; // few：見ている所が少なくて、南からか北からかを言えない。way：地図の問いの答え
+  let front, timer, few, way, fresh; // fresh：まだ動かしていない（はじめの日から動かす）。 few：見ている所が少なくて、南からか北からかを言えない。way：地図の問いの答え
   function japan() {
     stop();
     const p = phen[st.phen], all = stations.map(s => ({ s, v: s.v.find(v => v[0] === st.phen) })).filter(a => a.v), same = all.filter(a => a.v.length < 4);
@@ -298,7 +298,7 @@ function start() {
     const [mx, my] = spot(station), left = mx > 330;
     $('me').innerHTML = `<circle cx="${mx}" cy="${my}" r="16"/><text x="${mx + (left ? -21 : 21)}" y="${my + 5}" text-anchor="${left ? 'end' : 'start'}">${esc(station.n)}</text>`;
     front = { start, length, at: all.map(a => pos(a.v[1])) };
-    $('slide').max = length; $('slide').value = pos(normal(st.phen)[1]);
+    $('slide').max = length; $('slide').value = pos(normal(st.phen)[1]); fresh = true;
     $('map-title').innerHTML = `${ruby(phrase(p))}のは、どこから？`;
     const mine = same.find(a => a.s === station), rank = mine && same.filter(a => pos(a.v[1]) < pos(mine.v[1])).length + 1;
     $('rank').innerHTML = mine && same.length > 1 ? `${name(station)}は、日本の${same.length}か所の中で<b>早いほうから${rank}番目</b>です。` : mine ? '' : ruby(`${name(station)}は、ほかの多くの所とちがう{種類|しゅるい}を見ています。`);
@@ -321,11 +321,12 @@ function start() {
   function stop() { clearInterval(timer); timer = null; $('play').innerHTML = ruby('▶ {季節|きせつ}をすすめる'); }
   $('play').onclick = () => {
     if (timer) return stop();
-    const s = $('slide'); if (+s.value >= +s.max) s.value = 0;
+    const s = $('slide'); if (fresh || +s.value >= +s.max) s.value = 0;
+    fresh = false; tick();
     $('play').textContent = '■ とめる';
     timer = setInterval(() => { s.value = +s.value + Math.max(1, Math.round(front.length / 90)); tick(); if (+s.value >= +s.max) stop(); }, 70);
   };
-  $('slide').oninput = () => { stop(); tick(); };
+  $('slide').oninput = () => { fresh = false; stop(); tick(); };
 
   // ---- むかしと今 ----
   const LAST = Math.max(...stations.flatMap(s => Object.values(s.y).map(y => FIRST + y.length / 2 - 1)));
