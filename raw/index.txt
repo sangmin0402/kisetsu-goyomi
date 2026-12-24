@@ -1,0 +1,197 @@
+ <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>気象庁 | 生物季節観測の情報 | 生物季節観測観測累年値ファイル（CSV)のダウンロード</title>
+<meta name="Author" content="気象庁 Japan Meteorological Agency" />
+<meta name="keywords" content="気象庁 Japan Meteorological Agency" />
+<meta name="description" content="生物季節観測累年値ファイルです" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<link rel="stylesheet" type="text/css" href="/com/css/define.css" media="all" />
+<link rel="stylesheet" type="text/css" href="css/default.css" media="all" />
+<script type="text/javascript" src="//www.jma.go.jp/jma/com/js/jquery.js"></script>
+<style type="text/css" media="all"><!-- @import url(/com/default.css); --></style>
+</head>
+<body>
+<noscript><div>すべての機能をご利用いただくにはJavascriptを有効にしてください。</div></noscript>
+<!--header start -->
+<div id="header_area">
+	<div id="nheader">
+		<div id="logo"><a href="//www.jma.go.jp/jma/index.html"><img src="//www.jma.go.jp/jma/com/images/logo.gif" alt="気象庁" width="120" height="67" /></a></div>
+		<div id="header2_right">
+			<div id="header2_link">
+				<ul>
+					<li xml:lang="en" lang="en"><a href="//www.jma.go.jp/jma/indexe.html">ENGLISH</a></li>
+				</ul>
+			</div>
+			<!-- search -->
+			<div id="gsearch">
+				<form id="cse-search-box" action="//google.com/cse">
+					<input type="hidden" name="cx" value="009950868052057056798:0yrbmp7chwi" />
+					<input type="hidden" name="ie" value="UTF-8" />
+					<input type="text" name="q" />
+					<input type="image" name="sa" src="/com/images/btn_search6.png" alt="検索"/>
+				</form>
+				<script type="text/javascript" src="//www.google.com/cse/brand?form=cse-search-box&lang=ja"></script>
+			</div>
+			<!-- search end-->
+		</div>
+		<ul id="gnavi">
+			<li><a href="//www.jma.go.jp/">ホーム</a></li>
+			<li><a href="//www.jma.go.jp/jma/menu/menuflash.html">防災情報</a></li>
+			<li><a href="//www.jma.go.jp/jma/menu/menureport.html" class="on">各種データ・資料</a></li>
+			<li><a href="//www.jma.go.jp/jma/menu/areas.html">地域の情報</a></li>
+			<li><a href="//www.jma.go.jp/jma/menu/menuknowledge.html">知識・解説</a></li>
+			<li><a href="//www.jma.go.jp/jma/menu/menuappli.html">各種申請・ご案内</a></li>
+		</ul>
+	</div>
+</div>
+<!--header end -->
+<div id="contents_area2">
+	<div id="ncontents2">
+<!-- pankuzu menu -->
+		<ul class="breadcrumb2">
+			<li><a href="//www.jma.go.jp/">ホーム</a>&nbsp;&gt;&nbsp;</li>
+			<li><a href="//www.jma.go.jp/jma/menu/menureport.html">各種データ・資料</a>&nbsp;&gt;&nbsp;</li>
+			<li><a href="/cpdinfo/menu/index.html">気候変動ポータル</a>&nbsp;&gt;&nbsp;</li>
+			<li><a href="/sakura/data/index.html">生物季節観測の情報</a>&nbsp;&gt;&nbsp;</li>
+			<li>生物季節観測累年値ファイル（CSV)のダウンロード</li>
+		</ul>
+<!-- //pankuzu menu -->
+		<div id="main">
+<!-- contents -->
+<h1>生物季節観測累年値ファイル（CSV)のダウンロード</h1>
+
+<ul class="pagelink mtx">
+	<li><a href="./ruinenchi/format_ruinenchi.pdf">生物季節観測累年値ファイルフォーマット（24KB）</a></li>
+</ul>
+
+<h3>植物　（CSV:各約40KB）</h3>
+<table class="data mtx" style="margin-top:1em; margin-left:3em;">
+<tbody>
+	<tr>
+	<td><a href="./ruinenchi/009.csv">&#9733;あじさい開花</a></td>
+		<td><a href="./ruinenchi/030.csv">あんず開花</a></td>
+		<td><a href="./ruinenchi/031.csv">あんず満開</a></td>
+		<td><a href="./ruinenchi/012.csv">いちょう発芽</a></td>
+		<td><a href="./ruinenchi/013.csv">&#9733;いちょう黄葉</a></td>
+		<td><a href="./ruinenchi/014.csv">&#9733;いちょう落葉</a></td>
+	</tr>
+                <tr>
+                        <td><a href="./ruinenchi/001.csv">&#9733;うめ開花</a></td>
+                        <td><a href="./ruinenchi/015.csv">&#9733;かえで紅葉</a></td>
+                        <td><a href="./ruinenchi/016.csv">&#9733;かえで落葉</a></td>
+                        <td><a href="./ruinenchi/035.csv">かき開花</a></td>
+                        <td><a href="./ruinenchi/036.csv">からまつ発芽</a></td>
+                        <td><a href="./ruinenchi/037.csv">ききょう開花</a></td>
+                </tr>
+                <tr>
+                        <td><a href="./ruinenchi/042.csv">くり開花</a></td>
+                        <td><a href="./ruinenchi/043.csv">くわ発芽</a></td>
+                        <td><a href="./ruinenchi/044.csv">くわ落葉</a></td>
+                        <td><a href="./ruinenchi/004.csv">&#9733;さくら開花</a></td>
+                        <td><a href="./ruinenchi/005.csv">&#9733;さくら満開</a></td>
+                        <td><a href="./ruinenchi/048.csv">さざんか開花</a></td>
+                </tr>
+                <tr>
+                        <td><a href="./ruinenchi/010.csv">さるすべり開花</a></td>
+                        <td><a href="./ruinenchi/049.csv">しだれやなぎ発芽</a></td>
+                        <td><a href="./ruinenchi/050.csv">しば発芽</a></td>
+                        <td><a href="./ruinenchi/052.csv">しろつめくさ開花</a></td>
+                        <td><a href="./ruinenchi/053.csv">すいせん開花</a></td>
+                        <td><a href="./ruinenchi/011.csv">&#9733;すすき開花</a></td>
+                </tr>
+                <tr>
+                        <td><a href="./ruinenchi/054.csv">すみれ開花</a></td>
+                        <td><a href="./ruinenchi/003.csv">たんぽぽ開花</a></td>
+                        <td><a href="./ruinenchi/062.csv">チューリップ開花</a></td>
+                        <td><a href="./ruinenchi/002.csv">つばき開花</a></td>
+                        <td><a href="./ruinenchi/065.csv">でいご開花</a></td>
+                        <td><a href="./ruinenchi/063.csv">てっぽうゆり開花</a></td>
+                </tr>
+                <tr>
+                        <td><a href="./ruinenchi/066.csv">なし開花</a></td>
+                        <td><a href="./ruinenchi/007.csv">のだふじ開花</a></td>
+                        <td><a href="./ruinenchi/071.csv">ひがんざくら開花</a></td>
+                        <td><a href="./ruinenchi/072.csv">ひがんざくら満開</a></td>
+                        <td><a href="./ruinenchi/073.csv">ひがんばな開花</a></td>
+                        <td><a href="./ruinenchi/085.csv">もも開花</a></td>
+                </tr>
+                <tr>
+                        <td><a href="./ruinenchi/006.csv">やまつつじ開花</a></td>
+                        <td><a href="./ruinenchi/008.csv">やまはぎ開花</a></td>
+                        <td><a href="./ruinenchi/088.csv">やまぶき開花</a></td>
+                        <td><a href="./ruinenchi/090.csv">ライラック開花</a></td>
+                        <td><a href="./ruinenchi/091.csv">りんご開花</a></td>
+                        <td></td>
+                </tr>
+        </tbody>
+</table>
+<p style="margin-left:3em">&#9733;：令和3年1月1日現在、観測を実施している種目・現象</p>
+<h3>動物　（CSV：各約40KB）</h3>
+<table class="data mtx" style="margin-top:1em; margin-left:3em;">
+        <tbody>
+                <tr>
+                        <td><a href="./ruinenchi/095.csv">あきあかね初見</a></td>
+                        <td><a href="./ruinenchi/025.csv">あぶらぜみ初鳴</a></td>
+                        <td><a href="./ruinenchi/018.csv">うぐいす初鳴</a></td>
+                        <td><a href="./ruinenchi/097.csv">えんまこおろぎ初鳴</a></td>
+                        <td><a href="./ruinenchi/099.csv">かっこう初鳴</a></td>
+                        <td><a href="./ruinenchi/021.csv">きあげは初見</a></td>
+                </tr>
+                <tr>
+                        <td><a href="./ruinenchi/102.csv">くさぜみ初鳴</a></td>
+                        <td><a href="./ruinenchi/103.csv">くまぜみ初鳴</a></td>
+                        <td><a href="./ruinenchi/106.csv">さしば南下初見</a></td>
+                        <td><a href="./ruinenchi/023.csv">しおからとんぼ初見</a></td>
+                        <td><a href="./ruinenchi/111.csv">つくつくほうし初鳴</a></td>
+                        <td><a href="./ruinenchi/019.csv">つばめ初見</a></td>
+                </tr>
+                <tr>
+                        <td><a href="./ruinenchi/112.csv">とかげ初見</a></td>
+                        <td><a href="./ruinenchi/022.csv">とのさまがえる初見</a></td>
+                        <td><a href="./ruinenchi/113.csv">にいにいぜみ初鳴</a></td>
+                        <td><a href="./ruinenchi/114.csv">にほんあまがえる初鳴</a></td>
+                        <td><a href="./ruinenchi/115.csv">にほんあまがえる初見</a></td>
+                        <td><a href="./ruinenchi/116.csv">はるぜみ初鳴</a></td>
+                </tr>
+                <tr>
+                        <td><a href="./ruinenchi/026.csv">ひぐらし初鳴</a></td>
+                        <td><a href="./ruinenchi/017.csv">ひばり初鳴</a></td>
+                        <td><a href="./ruinenchi/024.csv">ほたる初見</a></td>
+                        <td><a href="./ruinenchi/119.csv">みんみんぜみ初鳴</a></td>
+                        <td><a href="./ruinenchi/027.csv">もず初鳴</a></td>
+                        <td><a href="./ruinenchi/020.csv">もんしろちょう初見</a></td>
+                </tr>
+        </tbody>
+</table>
+<br>
+<h3><a href="./ruinenchi/ruinenchi_all.zip">全要素の一括ダウンロード　（zipファイル:約380KB）</a></h3>
+
+
+
+</div>
+<!-- //contents -->
+<div class="plugin clr"> <a href="//www.adobe.co.jp/products/acrobat/readstep2.html"><img src="/com/images/adobe.gif" alt="Adobe Reader" width="112" height="33" /></a>
+        <p>このサイトには、Adobe社<a href="//www.adobe.co.jp/products/acrobat/readstep2.html">Adobe Reader</a>が必要>なページがあります。<br />
+                お持ちでない方は左のアイコンよりダウンロードをお願いいたします。
+        </p>
+</div>
+<p class="totop"><a href='#nheader'>このページのトップへ</a></p>
+</div>
+</div>
+<div id="footer_area">
+	<div id="nfooter">
+<!-- 		<p>気象庁：〒100-8122東京都千代田区大手町1-3-4  代表電話：03-3212-8341</p>
+ -->
+		<ul>
+			<li><a href="//www.jma.go.jp/jma/kishou/info/coment.html">気象庁ホームページについて</a></li>
+		</ul>
+	</div>
+</div>
+</body>
+</html>

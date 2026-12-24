@@ -1,0 +1,1832 @@
+{
+  "head" : {
+    "vars" : [
+      "u",
+      "n",
+      "g",
+      "c"
+    ]
+  },
+  "results" : {
+    "bindings" : [
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010256"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "１　あたたかくなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.6 〜15"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010256"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "１　あたたかくなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.6 〜15"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010256"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "１　あたたかくなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.6 〜15"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010256"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "１　あたたかくなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.6 〜15"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010256"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "１　あたたかくなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.6 〜15"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010261"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　暑くなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.62 〜69"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010261"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　暑くなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.62 〜69"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010261"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　暑くなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.62 〜69"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010261"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　暑くなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.62 〜69"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010261"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　暑くなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.62 〜69"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010266"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　すずしくなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.102 〜109"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010266"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　すずしくなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.102 〜109"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010266"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　すずしくなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.102 〜109"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010266"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　すずしくなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.102 〜109"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010266"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　すずしくなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.102 〜109"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010271"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　寒くなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.152 〜157"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010271"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　寒くなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.152 〜157"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010271"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　寒くなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.152 〜157"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010271"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　寒くなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.152 〜157"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010271"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　寒くなると"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.152 〜157"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010334"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物①春の始まり"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "4～5"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010334"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物①春の始まり"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "4～5"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010334"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物①春の始まり"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "4～5"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010334"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物①春の始まり"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "4～5"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010334"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物①春の始まり"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "4～5"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010336"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "②季節と生物②春"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "14～23"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010336"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "②季節と生物②春"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "14～23"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010336"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "②季節と生物②春"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "14～23"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010336"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "②季節と生物②春"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "14～23"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010336"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "②季節と生物②春"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "14～23"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010339"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物③夏"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "52～57"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010339"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物③夏"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "52～57"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010339"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物③夏"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "52～57"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010339"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物③夏"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "52～57"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010339"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物③夏"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "52～57"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010342"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物④夏の終わり"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "68～71"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010342"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物④夏の終わり"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "68～71"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010342"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物④夏の終わり"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "68～71"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010342"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物④夏の終わり"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "68～71"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010342"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物④夏の終わり"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "68～71"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010346"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑤秋"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "128～133"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010346"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑤秋"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "128～133"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010346"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑤秋"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "128～133"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010346"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑤秋"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "128～133"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010346"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑤秋"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "128～133"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010349"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑥冬"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "156～169"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010349"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑥冬"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "156～169"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010349"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑥冬"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "156～169"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010349"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑥冬"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "156～169"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010349"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑥冬"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "156～169"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010353"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑦春のおとずれ"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "208～210"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010353"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑦春のおとずれ"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "208～210"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010353"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑦春のおとずれ"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "208～210"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010353"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑦春のおとずれ"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "208～210"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010353"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "◎季節と生物⑦春のおとずれ"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "208～210"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010422"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "①季節と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "表  2-1,6-15,66-73,100-107,152-159  ページ"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010422"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "①季節と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "表  2-1,6-15,66-73,100-107,152-159  ページ"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010422"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "①季節と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "表  2-1,6-15,66-73,100-107,152-159  ページ"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010422"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "①季節と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "表  2-1,6-15,66-73,100-107,152-159  ページ"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010422"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "①季節と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "表  2-1,6-15,66-73,100-107,152-159  ページ"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010494"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "1　季節と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.8 ～ 19"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010494"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "1　季節と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.8 ～ 19"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010494"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "1　季節と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.8 ～ 19"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010494"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "1　季節と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.8 ～ 19"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010494"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "1　季節と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.8 ～ 19"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010494"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "1　季節と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.8 ～ 19"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/82603L0230000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010498"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　夏と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.60 ～ 69"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010498"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　夏と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.60 ～ 69"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010498"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　夏と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.60 ～ 69"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010498"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　夏と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.60 ～ 69"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010498"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　夏と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.60 ～ 69"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010505"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　秋と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.116 ～ 127"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010505"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　秋と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.116 ～ 127"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010505"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　秋と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.116 ～ 127"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010505"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　秋と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.116 ～ 127"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010505"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　秋と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.116 ～ 127"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010509"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　冬と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.170 ～ 177"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010509"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　冬と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.170 ～ 177"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010509"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　冬と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.170 ～ 177"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010509"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　冬と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.170 ～ 177"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010509"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "●　冬と生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.170 ～ 177"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010676"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "１．春の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.8 ～ 19"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010676"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "１．春の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.8 ～ 19"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010676"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "１．春の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.8 ～ 19"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010676"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "１．春の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.8 ～ 19"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010676"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "１．春の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.8 ～ 19"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010680"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　夏の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.50 ～ 57"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010680"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　夏の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.50 ～ 57"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010680"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　夏の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.50 ～ 57"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010680"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　夏の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.50 ～ 57"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010680"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　夏の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.50 ～ 57"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010686"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　秋の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.102 ～ 109"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010686"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　秋の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.102 ～ 109"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010686"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　秋の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.102 ～ 109"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010686"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　秋の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.102 ～ 109"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010686"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　秋の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.102 ～ 109"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010690"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　冬の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.132 ～ 139"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243220000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010690"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　冬の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.132 ～ 139"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221000000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010690"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　冬の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.132 ～ 139"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221100000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010690"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　冬の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.132 ～ 139"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243221200000"
+        }
+      },
+      {
+        "u" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-textbook/AA100000010690"
+        },
+        "n" : {
+          "type" : "literal",
+          "value" : "○　冬の生き物"
+        },
+        "g" : {
+          "type" : "literal",
+          "value" : "p.132 ～ 139"
+        },
+        "c" : {
+          "type" : "uri",
+          "value" : "https://w3id.org/jp-cos/8260243222000000"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "tosho", "publisher": "東京書籍",
+    "source": "https://ten.tokyo-shoseki.co.jp/text/shou/rika/data/rika_nenkankeikaku_4.pdf",
+    "units": [
+      {"uri": "AA100000010256", "season": "春", "when": "4月", "from": 401, "to": 430},
+      {"uri": "AA100000010261", "season": "夏", "when": "6〜7月", "from": 601, "to": 731},
+      {"uri": "AA100000010266", "season": "秋", "when": "10月", "from": 1001, "to": 1031},
+      {"uri": "AA100000010271", "season": "冬", "when": "1月", "from": 101, "to": 131}
+    ]
+  },
+  {
+    "id": "keirin", "publisher": "啓林館", "variant": "標準案",
+    "source": "https://www.shinko-keirin.co.jp/keirinkan/sho_r6/rika/file/rika_guidance_plan_standard.pdf",
+    "units": [
+      {"uri": "AA100000010676", "season": "春", "when": "4月第2〜4週", "from": 408, "to": 430},
+      {"uri": "AA100000010680", "season": "夏", "when": "7月第1〜2週", "from": 701, "to": 714},
+      {"uri": "AA100000010686", "season": "秋", "when": "11月第1〜2週", "from": 1101, "to": 1114},
+      {"uri": "AA100000010690", "season": "冬", "when": "1月第2〜3週", "from": 108, "to": 121}
+    ]
+  },
+  {
+    "id": "keirin-north", "publisher": "啓林館", "variant": "北海道・東北案",
+    "source": "https://www.shinko-keirin.co.jp/keirinkan/sho_r6/rika/file/rika_guidance_plan_hokaido-touhoku.pdf",
+    "units": [
+      {"uri": "AA100000010676", "season": "春", "when": "4月第4週〜5月第4週", "from": 422, "to": 531},
+      {"uri": "AA100000010680", "season": "夏", "when": "7月第2週と8月第4週", "from": 708, "to": 831},
+      {"uri": "AA100000010686", "season": "秋", "when": "10月第4週〜11月第1週", "from": 1022, "to": 1107},
+      {"uri": "AA100000010690", "season": "冬", "when": "12月第1〜2週", "from": 1201, "to": 1214}
+    ]
+  },
+  {
+    "id": "dainippon", "publisher": "大日本図書",
+    "source": "https://www.dainippon-tosho.co.jp/rika/files/r6rika4thSH.pdf",
+    "units": [
+      {"uri": "AA100000010334", "season": "春", "when": "4月", "from": 401, "to": 430},
+      {"uri": "AA100000010336", "season": "春", "when": "5月", "from": 501, "to": 531},
+      {"uri": "AA100000010339", "season": "夏", "when": "7月", "from": 701, "to": 731},
+      {"uri": "AA100000010342", "season": "夏", "when": "9月", "from": 901, "to": 930},
+      {"uri": "AA100000010346", "season": "秋", "when": "11月", "from": 1101, "to": 1130},
+      {"uri": "AA100000010349", "season": "冬", "when": "1月", "from": 101, "to": 131},
+      {"uri": "AA100000010353", "season": "春", "when": "3月", "from": 301, "to": 331}
+    ]
+  },
+  {
+    "id": "gakuto", "publisher": "学校図書",
+    "source": "https://r6-sho.gakuto-plus.jp/wp-content/uploads/r6s_rika4_nenkan_ver2.pdf",
+    "units": [
+      {"uri": "AA100000010422", "season": "春", "name": "あたたかくなって", "pages": "6〜15", "when": "4月", "from": 401, "to": 430},
+      {"uri": "AA100000010422", "season": "夏", "name": "暑い季節", "pages": "66〜73", "when": "7月", "from": 701, "to": 731},
+      {"uri": "AA100000010422", "season": "秋", "name": "すずしくなると", "pages": "100〜107", "when": "10月", "from": 1001, "to": 1031},
+      {"uri": "AA100000010422", "season": "冬", "name": "寒さの中でも", "pages": "152〜159", "when": "1月", "from": 101, "to": 131}
+    ]
+  },
+  {
+    "id": "kyoiku", "publisher": "教育出版",
+    "source": "https://www.kyoiku-shuppan.co.jp/textbook/shou/rika/files/r6rika4_nenkeihyouka_2404.pdf",
+    "units": [
+      {"uri": "AA100000010494", "season": "春", "when": "4月", "from": 401, "to": 430},
+      {"uri": "AA100000010498", "season": "夏", "when": "7月", "from": 701, "to": 731},
+      {"uri": "AA100000010505", "season": "秋", "when": "10月", "from": 1001, "to": 1031},
+      {"uri": "AA100000010509", "season": "冬", "when": "1月", "from": 101, "to": 131}
+    ]
+  }
+]
