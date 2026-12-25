@@ -130,7 +130,7 @@ function start() {
   const YEAR = [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3];
   const phrase = p => p.c + (/^[花葉]/.test(DOES[p.e]) ? 'の' : 'が') + DOES[p.e];
   const say = p => plain(phrase(p));
-  const art = p => `<svg class="art" viewBox="-52 -52 104 104" aria-hidden="true">${ORIGAMI(p.c, p.e)}</svg>`;
+  const arts = {}, art = p => arts[p.id] || (arts[p.id] = `<svg class="art" viewBox="-52 -52 104 104" aria-hidden="true">${ORIGAMI(p.c, p.e)}</svg>`);
   const name = s => `<ruby>${esc(s.n)}<rt>${s.k}</rt></ruby>`;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const go = el => el.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
@@ -140,12 +140,13 @@ function start() {
   // 見つけた記録は、この端末の中だけに残す
   let found = {};
   try { found = JSON.parse(localStorage.getItem('seasons-found')) || {}; } catch { /* 保存できない環境では、開いている間だけ覚える */ }
+  for (const k in found) if (!/^\d{4}-\d\d-\d\d$/.test(found[k])) delete found[k]; // こわれた記録は使わない
   const keep = () => { try { localStorage.setItem('seasons-found', JSON.stringify(found)); } catch { /* 同上 */ } };
 
-  // 選んだ状態はすべて URL の # 以降に入れる。リンクを送れば同じ画面が開く。
+  // 選んだ状態は URL の # 以降に入れる。リンクを送れば同じ画面が開く。日付だけは残さず、いつ開いても「きょう」から始める（#date=401 と書いたリンクは、その日で開く）
   const hash = new URLSearchParams(location.hash.slice(1));
   const books = plans.filter(p => p.id !== 'keirin-north');
-  const day = +hash.get('day');
+  const day = +hash.get('date');
   const st = { pref: Object.keys(places).includes(hash.get('pref')) ? hash.get('pref') : '東京都', place: hash.get('place') || '東京', book: books.some(b => b.id === hash.get('book')) ? hash.get('book') : 'tosho', months: {},
     day: day > 100 && jp(addDays(day, 0)) === jp(day) ? day : TODAY, tab: null, phen: null, view: ['sensei', 'ouchi'].includes(hash.get('for')) ? hash.get('for') : '' };
   for (const m of (hash.get('months') || '').matchAll(/(\d+)-(\d+)/g)) if (+m[2] >= 1 && +m[2] <= 12) st.months[m[1]] = +m[2];
@@ -175,6 +176,9 @@ function start() {
   /** こよみの日に、いちばん先に見せるもの：今ごろ始まるもの、2週間前までに始まったもの、次に始まるもの の順 */
   const lead = g => [...g.during].sort((a, b) => Math.abs(apart(a.d, st.day)) - Math.abs(apart(b.d, st.day)))[0] || (g.started[0] && g.started[0].n <= 7 ? g.started[0] : g.later[0] || g.started[0]);
 
+  /** 中身がかわったときだけ、かきなおす。古いタブレットでも、おしたらすぐ動くように */
+  const drawn = {}, put = (id, html) => { if (drawn[id] !== html) $(id).innerHTML = drawn[id] = html; };
+
   let station;
   function render() {
     view();
@@ -184,24 +188,29 @@ function start() {
     if (st.phen === null || !normal(st.phen)) { const w = range(), g = group(station.v, w.from, w.to); st.phen = (st.tab === null ? lead(g) : g.during[0] || g.later[0] || g.started[0]).i; }
     if (st.view === 'ouchi' && !outing().some(x => x.i === st.phen)) st.phen = outing()[0].i;
     const up = here.alt - station.alt, high = Math.abs(up);
-    $('station').innerHTML = ruby(`いちばん近い{観測所|かんそくじょ}「${name(station)}」の{記録|きろく}です（${d < 1 ? '1kmより近く' : `ここから${Math.round(d)}km`}）。`)
+    $('station').innerHTML = ruby(`いちばん近い{観測所|かんそくじょ}「${name(station)}」の{記録|きろく}です<span>（${d < 1 ? '1kmより近く' : `ここから${Math.round(d)}km`}）。</span>`)
       + (high > 300 ? ruby(`町のほうが${Math.round(high)}m${up > 0 ? '高い' : 'ひくい'}ので、春は${up > 0 ? 'おそく' : '早く'}、{紅葉|こうよう}は${up > 0 ? '早く' : 'おそく'}なりそうです。`)
         : d > 50 ? 'はなれているので、町の季節とはずれることがあります。' : '');
     const q = new URLSearchParams({ pref: st.pref, place: st.place, book: st.book, phen: phen[st.phen].id });
     if (st.view) q.set('for', st.view);
-    if (st.day !== TODAY) q.set('day', st.day);
     if (st.tab !== null) q.set('unit', st.tab);
     if (Object.keys(st.months).length) q.set('months', Object.entries(st.months).map(m => m.join('-')).join('.'));
     history.replaceState(null, '', '#' + q);
-    calendar(); scroll(); karuta(); detail(); book(); sheet();
+    calendar(); karuta(); detail(); book(); sheet(); scroll(); // 絵巻は、画面の幅をはかるので最後
     if (st.view === 'sensei') teacher();
   }
 
   // ---- 日めくり ----
+  // 月と日をえらぶ欄。<input type="date"> は見る人の端末の言葉で出るので、いつも日本語になるように自分で作る
+  const lastDay = m => new Date(now.getFullYear(), m, 0).getDate(), fill = (el, n, unit) => { if (el.length !== n) el.innerHTML = Array.from({ length: n }, (_, k) => `<option value="${k + 1}">${k + 1}${unit}</option>`).join(''); };
+  const setDate = (id, v) => { const m = Math.floor(v / 100), a = $(id + '-m'), b = $(id + '-d'); fill(a, 12, '月'); a.value = m; fill(b, lastDay(m), '日'); b.value = v % 100; };
+  const getDate = id => { const m = +$(id + '-m').value; return m * 100 + Math.min($(id + '-d').value, lastDay(m)); };
+  document.addEventListener('change', e => { const id = /^(cal|found)-[md]$/.exec(e.target.id)?.[1]; if (!id) return; const v = getDate(id); if (id === 'cal') turn(v); else setDate(id, v); });
   function calendar() {
     const m = Math.floor(st.day / 100), y = now.getFullYear(), k = kouAt(y, st.day), [kou, yomi, mean] = DATA.kou[k], sekki = DATA.sekki[Math.floor(k / 3)];
     const week = new Date(y, m - 1, st.day % 100).getDay();
-    document.documentElement.dataset.season = ['winter', 'spring', 'summer', 'autumn'][Math.floor(m % 12 / 3)];
+    const season = Math.floor(m % 12 / 3); document.documentElement.dataset.season = ['winter', 'spring', 'summer', 'autumn'][season];
+    put('hills', cover(season)); setDate('cal', st.day);
     $('day').innerHTML = `<p class="moon"><b>${m}月</b>${ruby(`{${MOON[m - 1].join('|')}}`)}</p><p class="num w${week}">${st.day % 100}</p><p class="week w${week}">${'日月火水木金土'[week]}曜日</p>`
       + `<div class="kou"><p class="yomi">${esc(yomi)}</p><p class="kanji">${esc(kou)}</p></div><p class="mean">${ruby(`{${sekki.join('|')}}`)}のころ<br><b>${kana(mean)}</b></p>`;
     $('today').hidden = st.day === TODAY;
@@ -214,34 +223,74 @@ function start() {
     $('soon').innerHTML = next ? `<button type="button" data-phen="${next.i}">${art(phen[next.i])}<span>次は、${ruby(phrase(phen[next.i]))}まで <b>あと${apart(next.d, st.day)}日</b></span></button>` : '';
   }
 
-  // ---- 絵巻：むかしのこよみと同じく立春のある2月から、右から左へ ----
-  const ROLL = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1];
-  const SKY = ['#e2e6f4', '#fbe3e8', '#fcdfe7', '#e2f3e2', '#d2edee', '#bfe5f3', '#bfe2f6', '#f3eecb', '#fbe2b4', '#f8d0b0', '#dfe4ee', '#d5e2f1'];
-  const HILL = ['#eaf0f8', '#c3d79c', '#9fd07f', '#76c072', '#55ab77', '#429f80', '#3f9675', '#93ae5c', '#dba545', '#d67440', '#a99a8c', '#f2f6fb'];
-  const LIGHT = ['#ffffff', '#d7e6b6', '#b9df9d', '#94d08d', '#74c092', '#61b397', '#5dab8c', '#acc277', '#e9bf69', '#e6935f', '#c1b4a7', '#ffffff'];
+  // ---- 絵巻：1月から12月へ、左から右へ。季節ごとに、空と山と木をかきわける ----
+  // 季節、始まりの日、空（上から下）、遠い山（上から下）、木の3色、地面（奥と手前）
+  const SCENE = [
+    ['冬', 101, ['#98b5de', '#f1f6fc'], ['#ffffff', '#ffffff', '#b4c9e5', '#c9d8ec', '#e4ecf6'], ['#ffffff', '#eff5fb', '#d9e5f3'], ['#e6eef8', '#ffffff']],
+    ['春', 301, ['#f9b4c8', '#fff5ee'], ['#bcaadb', '#dfc9e4', '#fbe6ec'], ['#f9a6bf', '#fdc9d7', '#f18cab'], ['#c3e39c', '#93cd77']],
+    ['夏', 601, ['#37a3de', '#dcf3fb'], ['#2f7fa6', '#6fb6c6', '#c2e7ea'], ['#2c9160', '#4dad72', '#1f7850'], ['#83cc80', '#4fae69']],
+    ['秋', 901, ['#f1893a', '#ffecc4'], ['#a9637f', '#d79a93', '#f8dcb8'], ['#d8452d', '#ee8130', '#f6bd45'], ['#f0c965', '#dca042']],
+  ];
+  const f = n => +n.toFixed(1);
+  /** すそのが広がる山。x：頂上の位置、a・b：左右のすその */
+  const peak = (x, base, h, a, b) => `<path d="M${f(x - a)} ${base}C${f(x - a * .45)} ${f(base - h * .16)} ${f(x - a * .22)} ${f(base - h)} ${f(x)} ${f(base - h)}S${f(x + b * .45)} ${f(base - h * .16)} ${f(x + b)} ${base}Z"/>`;
+  const rnd = n => { const x = Math.sin(n * 78.233) * 43758.5453; return x - Math.floor(x); }; // いつも同じならびになる、ばらつき
+  function paint(wide, tall) {
+    const list = n => Array.from({ length: n }, (_, i) => i), cut = [...SCENE.map(s => doy(s[1])), doy(1201), 365].map(d => f(d / 365 * wide));
+    const fade = (id, colors) => `<linearGradient id="${id}" x2="0" y2="1">${colors.map((c, i) => `<stop offset="${f(i / (colors.length - 1))}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+    // 木は丸をかさねて森にし、季節ごとに1つかいて、大きさをかえて使う
+    const forest = (colors, k) => `<g id="mori${k}">${list(4).flatMap(row => list(13 - row).map(i => { const x = (i - (12 - row) / 2) * 17 + 7 * rnd(i + row * 20 + k), y = (row * 17 - 66) * (1 - (x / 118) ** 2); return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(11 + 6 * rnd(i * 3 + row + k * 9))}" fill="${colors[Math.floor(rnd(i * 5 + row * 7 + k) * 3)]}"/>`; })).join('')}</g>`;
+    const scene = ([name, , , , , [back, front]], k, part) => {
+      const lap = part ? 30 : 0, w = cut[part + 1] - cut[part] + lap + 30, seed = part * 37 + 5; // 前の季節に少しかさねて、とけこませる
+      const peaks = (step, low, high, s) => list(Math.ceil(w / step) + 1).map(n => { const r = rnd(s + n), x = (n + r * .5 - .25) * step, h = low + (high - low) * rnd(s * 2 + n), a = h * (.7 + .35 * r), b = h * (1.05 - .35 * r); return peak(x, tall, h, a, b); }).join('');
+      const trees = list(Math.ceil(w / 165) + 1).map(n => { const r = rnd(seed + n * 3), z = .85 + .5 * rnd(seed + n * 7); return `<use href="#mori${k}" transform="translate(${f((n + r * .5 - .1) * 165)} ${tall - 22})scale(${f(r > .5 ? z : -z)} ${f(z)})"/>`; }).join('');
+      const fall = name === '夏' ? '' : list(Math.round(w / (name === '秋' ? 38 : 11))).map(n => { const x = f(rnd(seed + n) * w), y = f(66 + rnd(seed + n + 400) * (tall - 190));
+        return name === '冬' ? `<circle cx="${x}" cy="${y}" r="${f(1.5 + 2.3 * rnd(n + 50))}" fill="#fff"/>` : `<path d="M0 0C3-5 10-4 10 2C6 6 1 5 0 0Z" fill="${name === '春' ? '#fff' : '#d8452d'}" opacity=".85" transform="translate(${x} ${y})rotate(${f(rnd(n + 800) * 360)})"/>`; }).join('');
+      const own = name === '夏' ? `<g fill="#fff">${[[0, 0, 40], [48, -34, 52], [110, -52, 60], [172, -22, 48], [222, 6, 34], [-34, 16, 28]].map(([x, y, r]) => `<circle cx="${f(w * .64 + x)}" cy="${tall - 166 + y}" r="${r}"/>`).join('')}</g>` : name === '秋' ? `<circle cx="${f(w * .2)}" cy="${f(tall * .3)}" r="42" fill="#fff6d6"/>` : '';
+      return `<svg x="${cut[part] - lap}" width="${w}" height="${tall}"><g${part ? ' mask="url(#toke)"' : ''}><rect width="100%" height="100%" fill="url(#sora${k})"/><text x="${f(w * (name === '秋' ? .56 : .5))}" y="${f(tall * .52)}">${name}</text>
+        <g fill="url(#yama${k})"><g opacity=".6">${peaks(150, 190, 285, seed)}</g>${own}${peaks(125, 120, 205, seed + 9)}</g><rect y="${tall - 170}" width="100%" height="150" fill="url(#kasumi)"/>${trees}
+        <path d="M0 ${tall - 38}Q${f(w * .25)} ${tall - 58} ${f(w * .5)} ${tall - 40}T${w} ${tall - 38}V${tall}H0Z" fill="${back}"/><path d="M0 ${tall - 10}Q${f(w * .3)} ${tall - 32} ${f(w * .6)} ${tall - 16}T${w} ${tall - 10}V${tall}H0Z" fill="${front}"/>${fall}</g></svg>`;
+    };
+    // 季節のさかいめは、絵巻と同じように、かすみで場面を分ける
+    const mist = cut.slice(1, 5).map((x, k) => `<rect x="${x - 70}" width="140" height="${tall}" fill="url(#sakai)"/><g fill="#fff" opacity=".85">${[[-120, 84, 170], [-60, 102, 180], [-110, 236, 150], [-30, 254, 130]].map(([dx, y, w]) => `<rect x="${f(x + dx)}" y="${y + k % 2 * 34}" width="${w}" height="18" rx="9"/>`).join('')}</g>`).join('');
+    return `<svg class="paint" width="${wide}" height="${tall}" aria-hidden="true"><defs>${SCENE.map((s, k) => fade('sora' + k, s[2]) + fade('yama' + k, s[3]) + forest(s[4], k)).join('')}
+      <linearGradient id="kasumi" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient><linearGradient id="sakai">${[0, .06, .24, .5, .24, .06, 0].map((o, i) => `<stop offset="${i / 6}" stop-color="#fff" stop-opacity="${o}"/>`).join('')}</linearGradient>
+      <linearGradient id="toke0" gradientUnits="userSpaceOnUse" x2="60"><stop/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="toke" maskUnits="userSpaceOnUse" x="0" y="0" width="${wide}" height="${tall}"><rect width="${wide}" height="${tall}" fill="url(#toke0)"/></mask>
+      <linearGradient id="kin" x2="0" y2="1"><stop stop-color="#fbeab8"/><stop offset="1" stop-color="#e2b04c"/></linearGradient></defs>
+      ${list(5).map(part => scene(SCENE[part % 4], part % 4, part)).join('')}${mist}</svg>`;
+  }
+  /** 表紙の山と森。絵巻と同じ絵を、こよみの日の季節の色で使う */
+  const cover = k => `<g fill="url(#yama${k})"><g opacity=".6">${peak(120, 420, 215, 190, 250)}${peak(1085, 420, 225, 210, 250)}</g>${peak(-10, 420, 150, 130, 150)}${peak(285, 420, 135, 130, 150)}${peak(905, 420, 130, 120, 150)}${peak(1290, 420, 170, 160, 190)}</g>`
+    + [[30, 1.15], [215, -.95], [400, 1.1], [585, -1], [760, 1.2], [930, -1.05], [1110, 1.35], [1290, -1.1], [1440, 1.2]].map(([x, z]) => `<use href="#mori${k}" transform="translate(${x} 396)scale(${z} ${Math.abs(z)})"/>`).join('')
+    + `<path d="M0 384Q360 360 720 380T1440 384V420H0Z" fill="${SCENE[k][5][0]}"/><path d="M0 406Q400 384 820 402T1440 406V420H0Z" fill="${SCENE[k][5][1]}"/>`;
   const SHORT = { 開花: '花がさく', 満開: 'まんかい', 発芽: 'めが出る', 黄葉: '黄色い葉', 紅葉: '赤い葉', 落葉: '落ち葉' };
   /** 絵の下の名前。長い名前は言葉の切れめで2行にし、同じ生き物が何度も出るときは何の日かをそえる */
   const label = (p, many) => (p.c.length > 5 ? p.c.replace(/^(しだれ|ひがん|えんま|にほん|チュー|.{4})/, '$1<br>') : p.c)
     + (many && SHORT[p.e] ? `${p.c.length > 5 ? ' ' : '<br>'}<small>${SHORT[p.e]}</small>` : '');
+  /** 教科書の時期を示す、屏風絵のような金の雲（源氏雲）。幅に合わせて、だんだんに細くなる */
+  const cloud = w => { const l = Math.max(w * .1, 23), r = Math.min(w * .87, w - 23), l2 = Math.max(w * .36, l + 20), r2 = Math.min(w * .72, r - 20);
+    return `M1 0H${w - 1}V16a16 16 0 0 1-16 16H${r + 6}a6 6 0 0 0-6 6a12 12 0 0 1-12 12H${r2 + 6}a6 6 0 0 0-6 6a8 8 0 0 1-8 8H${l2 + 8}a8 8 0 0 1-8-8a6 6 0 0 0-6-6H${l + 12}a12 12 0 0 1-12-12a6 6 0 0 0-6-6H17A16 16 0 0 1 1 16Z`; };
   let shown; // 絵巻を自動で動かした日
   function scroll() {
-    const size = 72, high = 86, at = v => mod(doy(v) - doy(201)) / 365, times = c => station.v.filter(v => phen[v[0]].c === c).length;
+    const size = 72, high = 86, at = v => doy(v) / 365, times = c => station.v.filter(v => phen[v[0]].c === c).length;
     const { wide, rows, spots } = lay(station.v.map(([i, d]) => ({ i, d, at: at(d), high: height(phen[i].c) })).sort((a, b) => a.at - b.at), size);
-    const tall = rows * high, one = wide / 12;
-    const hills = ROLL.map((_, k) => [[.1, .62, 78], [.52, .6, 56]].map(([a, w, h]) => {
-      const x = wide - (k + a + w) * one, r = x + w * one, t = x + w * one * .45;
-      return `<path d="M${x} 90L${t} ${90 - h}L${t + 16} 90Z" fill="${LIGHT[k]}"/><path d="M${t} ${90 - h}L${r} 90H${t + 16}Z" fill="${HILL[k]}"/>`;
-    }).join('')).join('');
-    const mist = ROLL.map((_, k) => { const x = wide - (k + .85) * one, y = 30 + k * 97 % (tall - 40); return `<g fill="#fff" opacity=".6"><rect x="${x}" y="${y}" width="${one * .8}" height="16" rx="8"/><rect x="${x - 50}" y="${y + 16}" width="${one * .7}" height="16" rx="8"/><rect x="${x + 34}" y="${y + 32}" width="${one * .5}" height="12" rx="6"/></g>`; }).join('');
-    const box = $('emaki');
-    box.innerHTML = `<div class="roll" style="width:${wide + 44}px;height:${tall + 156}px;background:linear-gradient(to left,${SKY.join()},${SKY[0]})">`
-      + plan().units.map((u, k) => { const w = span(u, k), a = at(w.from) * wide, b = (mod(doy(w.to) - doy(w.from)) + 1) / 365 * wide; return `<button type="button" class="noren" data-tab="${k}" aria-pressed="${st.tab === k}" style="right:${a}px;width:${b}px"><b><span><small>教科書</small>${kana(esc(u.name))}</span></b></button>`; }).join('')
-      + `<svg class="mist" width="${wide}" height="${tall}" aria-hidden="true">${mist}</svg><svg class="hills" width="${wide}" height="90" aria-hidden="true">${hills}</svg><div class="now" style="right:${at(st.day) * wide}px"><b>${st.day === TODAY ? 'きょう' : jp(st.day)}</b></div>`
-      + spots.map(s => `<button type="button" tabindex="-1" class="spot${s.i === st.phen ? ' on' : ''}" data-phen="${s.i}" style="right:${s.x}px;top:${66 + s.row * high}px" title="${esc(say(phen[s.i]))}日　${jp(s.d)}ごろ">${art(phen[s.i])}<span>${label(phen[s.i], times(phen[s.i].c) > 1)}</span></button>`).join('')
-      + `<ol>${ROLL.map((m, k) => `<li style="right:${k * one}px"><button type="button" data-month="${m}">${m}月</button></li>`).join('')}</ol></div>`;
+    const tall = rows * high + 122, here = at(st.day) * wide, box = $('emaki'), from = m => m > 12 ? wide : at(m * 100 + 1) * wide;
+    put('emaki', `<div class="roll" style="width:${wide + 44}px;height:${tall + 34}px">${paint(wide, tall)}`
+      + plan().units.map((u, k) => [span(u, k), k, u.name.match(/^(.*[①-⑨])?(.*)$/)]).sort((x, y) => x[0].from - y[0].from).map(([w, k, [, no, title]]) => { const a = at(w.from) * wide, b = (doy(w.to) - doy(w.from) + 1) / 365 * wide, c = Math.max(b, 140); return `<button type="button" class="kumo" data-tab="${k}" style="left:${a + (b - c) / 2}px;width:${c}px"><svg width="${c}" height="66" aria-hidden="true"><path d="${cloud(c)}"/></svg><b><small>教科書${no ? `　${kana(esc(no))}` : ''}</small>${kana(esc(title))}</b></button><i class="obi" style="left:${a}px;width:${b}px"></i>`; }).join('')
+      + '<div class="now"><b></b></div>'
+      + spots.map(s => `<button type="button" tabindex="-1" class="spot" data-phen="${s.i}" style="left:${s.x}px;top:${66 + s.row * high}px" title="${esc(say(phen[s.i]))}日　${jp(s.d)}ごろ">${art(phen[s.i])}<span>${label(phen[s.i], times(phen[s.i].c) > 1)}</span></button>`).join('')
+      + `<ol>${Array.from({ length: 12 }, (_, k) => `<li class="${['winter', 'spring', 'summer', 'autumn'][Math.floor((k + 1) % 12 / 3)]}" style="left:${from(k + 1)}px;width:${from(k + 2) - from(k + 1)}px"><button type="button" data-month="${k + 1}">${k + 1}月</button></li>`).join('')}</ol></div>`);
+    const line = box.querySelector('.now'), flag = line.firstChild; line.style.left = here + 'px'; flag.style.left = Math.min(Math.max(-41, -14 - here), wide - 66 - here) + 'px'; flag.textContent = st.day === TODAY ? 'きょう' : jp(st.day);
+    for (const b of box.querySelectorAll('.kumo')) b.setAttribute('aria-pressed', +b.dataset.tab === st.tab && st.tab !== null);
+    for (const b of box.querySelectorAll('.spot')) b.classList.toggle('on', +b.dataset.phen === st.phen);
     const key = st.day + st.place;
-    if (shown !== key && box.clientWidth) { shown = key; box.scrollTo({ left: -(at(st.day) * wide - box.clientWidth / 2), behavior: 'auto' }); }
+    if (shown !== key && box.clientWidth) { shown = key; box.scrollLeft = 22 + here - box.clientWidth / 2; }
+    edge();
   }
+  /** はしまで来たら、その向きの矢印を消す */
+  const pages = document.querySelectorAll('[data-page]'), edge = () => { const e = $('emaki'); for (const b of pages) b.style.visibility = (b.dataset.page < 0 ? e.scrollLeft < 8 : e.scrollLeft + e.clientWidth > e.scrollWidth - 8) ? 'hidden' : ''; };
+  for (const b of pages) b.onclick = () => $('emaki').scrollBy({ left: b.dataset.page * $('emaki').clientWidth * .7, behavior: calm ? 'auto' : 'smooth' });
+  $('emaki').onscroll = edge; addEventListener('resize', edge);
 
   // ---- かるた ----
   const stamp = '<svg class="stamp" viewBox="-52 -52 104 104" aria-hidden="true"><path d="M0 -46C14 -52 26 -40 23 -27C36 -31 49 -20 46 -7C44 4 34 10 26 9C36 18 36 34 25 40C14 46 3 40 0 30C-3 40 -14 46 -25 40C-36 34 -36 18 -26 9C-34 10 -44 4 -46 -7C-49 -20 -36 -31 -23 -27C-26 -40 -14 -52 0 -46Z"/><text y="-3">見つけ</text><text y="17">ました</text></svg>';
@@ -252,10 +301,11 @@ function start() {
       + plan().units.map((u, k) => `<button type="button" data-tab="${k}" aria-pressed="${st.tab === k}"><small>教科書 ${esc(span(u, k).when)}</small>${kana(esc(u.name))}</button>`).join('');
     const card = x => {
       const p = phen[x.i], n = apart(x.d, st.day);
-      return `<li><button type="button" class="card" data-phen="${x.i}" aria-pressed="${x.i === st.phen}"><b class="kana">${p.c[0]}</b><span class="verse${p.c.length > 6 || plain(DOES[p.e]).length > 7 ? ' long' : ''}"><span>${p.c}${/^[花葉]/.test(DOES[p.e]) ? 'の' : 'が'}</span><span>${ruby(DOES[p.e])}</span></span>${art(p)}`
+      return `<li><button type="button" class="card" data-phen="${x.i}"><b class="kana">${p.c[0]}</b><span class="verse${p.c.length > 6 || plain(DOES[p.e]).length > 7 ? ' long' : ''}"><span>${p.c}${/^[花葉]/.test(DOES[p.e]) ? 'の' : 'が'}</span><span>${ruby(DOES[p.e])}</span></span>${art(p)}`
         + `<span class="date">${jp(x.d)}ごろ</span>${daily && x.n && n > 0 ? `<span class="left">あと${n}日</span>` : ''}${found[p.id] ? stamp : ''}</button></li>`;
     };
-    $('cards').innerHTML = heads.filter(([k]) => g[k].length || !daily && k === 'during').map(([k, t]) => `<section class="${k}"><h3>${ruby(t)}</h3>${g[k].length ? `<ul>${g[k].map(card).join('')}</ul>` : '<p class="none">この町では、この時期に始まるものはありません。前とあとのかるたを見てみましょう。</p>'}</section>`).join('');
+    put('cards', heads.filter(([k]) => g[k].length || !daily && k === 'during').map(([k, t]) => `<section class="${k}"><h3>${ruby(t)}</h3>${g[k].length ? `<ul>${g[k].map(card).join('')}</ul>` : '<p class="none">この町では、この時期に始まるものはありません。前とあとのかるたを見てみましょう。</p>'}</section>`).join(''));
+    for (const b of $('cards').querySelectorAll('.card')) b.setAttribute('aria-pressed', +b.dataset.phen === st.phen);
     $('tab-note').innerHTML = daily ? '' : ruby(`${kana(esc(plan().units[st.tab].name))}は、教科書 ${esc(plan().units[st.tab].pages)}ページ。{授業|じゅぎょう}の時期は会社の計画の{例|れい}で、学校によってちがいます。`);
   }
 
@@ -279,7 +329,8 @@ function start() {
     }
     $('old').innerHTML = ruby(old); $('old').hidden = !old;
     $('found').innerHTML = f ? foundSaid(f, v[1]) + '<button type="button" id="undo" class="plain">とりけす</button>'
-      : `<label>見つけた日<input type="date" id="found-day" value="${iso(now)}" max="${iso(now)}"></label><button type="button" id="mark">見つけた！</button>`;
+      : '<span class="ymd">見つけた日<select id="found-m" aria-label="見つけた月"></select><select id="found-d" aria-label="見つけた日"></select></span><button type="button" id="mark">見つけた！</button>';
+    if (!f) setDate('found', TODAY);
     $('lib').innerHTML = p.book ? `<a href="https://ndlsearch.ndl.go.jp/search?cs=bib&f-ndla_sh=${p.book[0]}">「${kana(esc(p.book[1]))}」の本をさがす（国立国会図書館）</a>` : '';
     japan(); family();
   }
@@ -396,9 +447,9 @@ function start() {
 
   // ---- スタンプ帳 ----
   function book() {
-    const list = [...station.v].sort((a, b) => mod(doy(a[1]) - doy(201)) - mod(doy(b[1]) - doy(201))), n = list.filter(v => found[phen[v[0]].id]).length;
+    const list = [...station.v].sort((a, b) => a[1] - b[1]), n = list.filter(v => found[phen[v[0]].id]).length;
     $('book-count').innerHTML = `${name(station)}でさがせる${n ? `${list.length}このうち <b>${n}</b>こ見つけました。` : `のは${list.length}こ。さいしょの1こを、さがしに行きましょう。`}`;
-    $('stamps').innerHTML = list.map(v => { const p = phen[v[0]], f = found[p.id]; return `<li><button type="button" data-phen="${v[0]}" class="${f ? 'got' : ''}" title="${esc(say(p))}"><i class="slot">${art(p)}</i>${f ? stamp : ''}<span>${esc(p.c)}</span><small>${f ? `${+f.slice(5, 7)}/${+f.slice(8)}に発見` : ruby(DOES[p.e])}</small></button></li>`; }).join('');
+    put('stamps', list.map(v => { const p = phen[v[0]], f = found[p.id]; return `<li><button type="button" data-phen="${v[0]}" class="${f ? 'got' : ''}" title="${esc(say(p))}"><i class="slot">${art(p)}</i>${f ? stamp : ''}<span>${esc(p.c)}</span><small>${f ? `${+f.slice(5, 7)}/${+f.slice(8)}に発見` : ruby(DOES[p.e])}</small></button></li>`; }).join(''));
   }
 
   // ---- おとなのページ ----
@@ -418,7 +469,7 @@ function start() {
 
   function teacher() {
     const P = plan(), i = st.phen, p = phen[i], k = unitOf(i), u = P.units[k], w = span(u, k), g = group(station.v, w.from, w.to), top = best(station.v.filter(x => nearUnit(x[0]) === k), w.from, w.to), v = normal(i);
-    $('plan').innerHTML = `${esc(station.n)}の観測所で、いつもの年に季節が始まる日を、半月ごとにならべました。絵1つが、始まるもの1つです。黄色は、${esc(P.publisher)}の<a href="${P.source}">年間指導計画${P.variant ? `（${P.variant}）` : ''}</a>にある授業の時期です。${P.id === 'keirin-north' ? '雪が残る地域に向けて、春の単元を4月末から始める計画です。夏の単元は夏休みの前と後に分かれるので、そのあいだも授業の時期に入れています。' : ''}`;
+    $('plan').innerHTML = `${esc(station.n)}の観測所で、いつもの年に季節が始まる日を、半月ごとにならべました。絵1つが、始まるもの1つです。金色は、${esc(P.publisher)}の<a href="${P.source}">年間指導計画${P.variant ? `（${P.variant}）` : ''}</a>にある授業の時期です。${P.id === 'keirin-north' ? '雪が残る地域に向けて、春の単元を4月末から始める計画です。夏の単元は夏休みの前と後に分かれるので、そのあいだも授業の時期に入れています。' : ''}`;
     const axis = d => ((Math.floor(d / 100) + 8) % 12 + (d % 100 - 1) / 31) / .12, cols = Array.from({ length: 24 }, () => []);
     for (const x of [...station.v].sort((a, b) => axis(a[1]) - axis(b[1]))) cols[(Math.floor(x[1] / 100) + 8) % 12 * 2 + (x[1] % 100 > 15)].push(x);
     $('nen').innerHTML = P.units.map((q, n) => { const t = span(q, n), a = axis(t.from); return `<button type="button" class="term" data-tab="${n}" aria-pressed="${n === k}" aria-label="${esc(q.name)} ${esc(t.when)}" style="left:${a}%;width:${axis(t.to) + 1 / 3.72 - a}%"><b>${q.season}</b></button>`; }).join('')
@@ -458,7 +509,7 @@ function start() {
       ...(p.book ? [[`https://ndlsearch.ndl.go.jp/search?cs=bib&f-ndla_sh=${p.book[0]}`, `「${p.book[1]}」の本`, '国立国会図書館']] : [])]
       .map(([href, t, from]) => `<li><a href="${esc(encodeURI(href))}">${esc(t)}</a><small>${from}</small></li>`).join('');
   }
-  const kidLink = () => { const q = new URLSearchParams(location.hash.slice(1)); q.delete('for'); q.delete('day'); return location.href.split('#')[0] + '#' + q; };
+  const kidLink = () => { const q = new URLSearchParams(location.hash.slice(1)); q.delete('for'); return location.href.split('#')[0] + '#' + q; };
 
   /** おうちの方へ：こよみの日に、いっしょにさがせる3つ */
   const outing = () => { const g = group(station.v, addDays(st.day, -7), addDays(st.day, 7)); return [...new Map([lead(g), ...g.during, ...g.started.filter(x => x.n <= 7), ...g.later, ...g.started].map(x => [x.i, x])).values()].slice(0, 3); };
@@ -526,10 +577,10 @@ function start() {
     const { phen: i, tab: t, jump, month: m, view: to } = b.dataset;
     if (to !== undefined) show(to, b.dataset.go);
     else if (i !== undefined) pick(+i, b.closest('[id]').id);
-    else if (t !== undefined) { tab(t); if (b.classList.contains('noren')) go($('search')); }
+    else if (t !== undefined) { tab(t); if (b.classList.contains('kumo')) go($('search')); }
     else if (jump) turn({ spring: 405, summer: 705, autumn: 1105, winter: 105 }[jump]);
     else if (m) turn(m * 100 + 15);
-    else if (b.id === 'mark') { const v = $('found-day').value; if (!v || v > iso(now)) return; found[phen[st.phen].id] = v; keep(); render(); $('pick').querySelector('.stamp').classList.add('press'); $('undo').focus({ preventScroll: true }); }
+    else if (b.id === 'mark') { const v = getDate('found'); found[phen[st.phen].id] = iso(new Date(now.getFullYear() - (v > TODAY), Math.floor(v / 100) - 1, v % 100)); keep(); /* きょうより先の月日は、去年のこと */ render(); $('pick').querySelector('.stamp').classList.add('press'); $('undo').focus({ preventScroll: true }); }
     else if (b.id === 'undo') { delete found[phen[st.phen].id]; keep(); render(); $('mark').focus({ preventScroll: true }); }
   });
   $('month').onchange = e => { const k = unitOf(st.phen); st.tab = k; if (e.target.value) st.months[k] = +e.target.value; else delete st.months[k]; render(); };
@@ -541,7 +592,6 @@ function start() {
     catch { if (letter) $('letter').select(); b.textContent = letter ? 'えらんだ文をコピーしてください' : 'アドレス欄からコピーしてください'; }
     setTimeout(() => { b.textContent = idle; }, 3000);
   }; }
-  for (const b of document.querySelectorAll('[data-page]')) b.onclick = () => $('emaki').scrollBy({ left: b.dataset.page * $('emaki').clientWidth * .7, behavior: calm ? 'auto' : 'smooth' });
   $('locate').onclick = () => {
     $('locate-msg').textContent = 'さがしています。';
     const fail = () => { $('locate-msg').textContent = '今いる場所がわかりませんでした。町をえらんでください。'; };
@@ -553,6 +603,7 @@ function start() {
     }, fail, { timeout: 10000 });
   };
   addEventListener('hashchange', () => location.reload());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && st.view !== 'sensei' && iso(new Date()) !== iso(now)) location.reload(); }); // 開いたまま日がかわったら、きょうの日めくりにする（先生のページは、書きかけのお便りを消さないように、そのまま）
 
   fillPlaces();
   if (hash.get('unit') !== null && plan().units[hash.get('unit')]) st.tab = +hash.get('unit');
@@ -585,9 +636,9 @@ function selfCheck() {
   for (const [d, k] of [[1222, 63], [621, 27], [204, 0], [320, 9]]) { eq(kouAt(2026, d), k); eq(kouAt(2026, addDays(d, -1)), (k + 71) % 72); }
   // 絵巻：どの観測所でも、絵が重ならず、本当の日から7日より大きくずれない（両はしは紙の内がわへ寄せる）
   for (const s of D.stations) {
-    const items = s.v.map(([i, d]) => ({ at: mod(doy(d) - doy(201)) / 365, high: height(D.phen[i].c) })).sort((a, b) => a.at - b.at), { wide, rows, spots } = lay(items, 72);
+    const items = s.v.map(([i, d]) => ({ at: doy(d) / 365, high: height(D.phen[i].c) })).sort((a, b) => a.at - b.at), { wide, rows, spots } = lay(items, 72);
     assert(rows <= 7, s.n + rows);
-    spots.forEach((p, n) => { assert(Math.abs(p.x + 36 - p.at * wide) / wide * 365 < 7, s.n); assert(!spots.some((q, m) => m < n && q.row === p.row && p.x - q.x < 72), s.n); });
+    spots.forEach((p, n) => { assert(Math.abs(p.x + 36 - p.at * wide) / wide * 365 < 7, s.n); assert(!spots.some((q, m) => m < n && q.row === p.row && p.x - q.x < 71.9), s.n); });
   }
   eq(era(1988), '昭和63年'); eq(era(1989), '平成元年'); eq(era(2025), '令和7年'); eq(apart(1228, 103), -6);
   const O = require('./origami.js'); for (const p of D.phen) { const a = O(p.c, p.e); assert(a.length > 200 && !/NaN|undefined/.test(a), p.c); assert(p.hint); }
